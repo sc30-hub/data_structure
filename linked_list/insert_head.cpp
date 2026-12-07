@@ -17,13 +17,13 @@ class Linked_List{
     ~Linked_List(){
         delete head_;
         head_ = nullptr;
-    };
+    }
     void InsertHead(int val){
         Node *p = head_;//创建遍历指针p并对头指针指向的头节点的地址进行复制，便于后续进行节点插入
         Node *node = new Node(val);
         node->next = p->next;//将头节点指针域连接的节点地址转移给插入的节点，防止被覆盖
         p->next = node;//将头节点和插入节点连接
-    };
+    }
     void Show(){
         Node *p1 = head_->next;
         while(p1 != nullptr){
@@ -31,7 +31,7 @@ class Linked_List{
             p1 = p1->next;
         }
         cout<<endl;
-    };
+    }
     private:
     Node *head_;
 };
@@ -42,7 +42,7 @@ int main(void){
         int val = rand()%100+1;
         list1.InsertHead(val);
         cout<<val<<" ";
-    };
+    }
     cout<<endl;
     list1.Show();
     return 0;
