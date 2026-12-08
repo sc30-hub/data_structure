@@ -23,7 +23,7 @@ class LinkedList{
             p = head_;
         }
     }
-    
+    //单纯的插入元素或者删除元素的行为的时间复杂度是O(1)，如果考虑搜索元素这个环节，那么时间复杂度就是O(n)    
     void insert_tail(int val){
         Node *p = head_;
         while(p->next != nullptr){
@@ -61,6 +61,19 @@ class LinkedList{
                 p = p->next;
             }
         }
+    }
+    //链表数据域元素搜索功能(时间复杂度是O(n))
+    bool find(int val){
+        Node *p = head_->next;
+        while(p != nullptr){
+            if(p->data == val){
+                return true;
+            }
+            else{
+                p = p->next;
+            }
+        }
+        return false;
     }
     void show(){
         Node *p = head_->next;
