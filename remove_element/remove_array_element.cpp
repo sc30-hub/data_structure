@@ -2,6 +2,7 @@
 
 using namespace std;
 
+//利用双指针对数组指定元素进行去除
 int remove_element(int arr [] , int size , int val){
     int *p = arr;
     int *q = arr + size - 1;
@@ -15,7 +16,7 @@ int remove_element(int arr [] , int size , int val){
         }
         p++;
     }
-    return p-arr;
+    return p-arr;//因为双指针将非指定元素全部都调整到数组前，所以返回最后一个有效元素索引即可
 }
 int main(void){
     int arr[10] = {1,3,2,3,3,2,1,2,3,1};

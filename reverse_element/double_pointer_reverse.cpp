@@ -2,13 +2,14 @@
 #include "cstring"
 using namespace std;
 
+//利用双指针反转字符数组
 void reverse(char arr[], int size){
     char *p = arr;
     char *q = arr + size -1;
     while(p < q){
-        char middle  = *p;
+        char temp  = *p;
         *p = *q;
-        *q = middle;
+        *q = temp;
         p++;
         q--;
     }

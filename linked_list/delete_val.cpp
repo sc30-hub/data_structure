@@ -16,8 +16,12 @@ class LinkedList{
         head_ = new Node();
     }
     ~LinkedList(){
-        delete head_;
-        head_ = nullptr;
+        Node *p = head_;
+        while(p != nullptr){
+            head_ = head_->next;
+            delete p;
+            p = head_;
+        }
     }
     
     void insert_tail(int val){
@@ -43,6 +47,21 @@ class LinkedList{
             }
         }
     }
+    void delete_all_val(int val){
+        Node *p = head_->next;
+        Node *q = head_;
+        while(p != nullptr){
+            if(p->data == val){
+                q->next = p->next;
+                delete p;//释放申请的内存空间之后需要将指针指向被删除节点的下一个节点
+                p = q->next;
+            }
+            else{
+                q = p;//让q指针始终跟在p指针后面
+                p = p->next;
+            }
+        }
+    }
     void show(){
         Node *p = head_->next;
         while(p != nullptr){
@@ -64,6 +83,11 @@ int main(void){
     list1.insert_tail(200);
     list1.show();
     list1.delete_val(200);
+    list1.show();
+    list1.insert_tail(23);
+    list1.insert_tail(23);
+    list1.show();
+    list1.delete_all_val(23);
     list1.show();
     return 0;
 }
