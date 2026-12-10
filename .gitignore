@@ -6,3 +6,4 @@ remove_element/remove_array_element
 linked_list/insert_head
 linked_list/insert_tail
 linked_list/delete_val
+linked_list/reverse_node
