@@ -7,3 +7,4 @@ linked_list/insert_head
 linked_list/insert_tail
 linked_list/delete_val
 linked_list/reverse_node
+linked_list/GetLastKNode
